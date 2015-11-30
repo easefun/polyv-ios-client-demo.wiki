@@ -16,6 +16,24 @@ PLVMoviePlayerController *player =
 _iOS9之后MPMoviePlayerController虽然刚刚被Deprecated，但短期内MPMoviePlayerController还是可以持续使用。_
 _Polyv iOS SDK正在跟进，准备推出新的播放器。_
 
+##方法
+
+initWithVid  传递vid并初始化一个播放器
+
+setVid 播放器设置vid
+
+getLevel 获取当前视频的有多少个码率
+
+switchLevel 切换码率
+
+initWithLocalMp4 播放本地mp4，mp4必须下载完成
+
+videoInfoDidLoaded 视频信息加载完成会执行此方法，同时发出NotificationVideoInfoLoaded通知
+
+getPid
+
+getVid
+
 ##创建和初始化对象
 
 * 方法名：
@@ -44,3 +62,11 @@ _Polyv iOS SDK正在跟进，准备推出新的播放器。_
   [self.view addSubview:self.videoPlayer.view];
   [self.videoPlayer.view setFrame:CGRectMake(0,0,320,240)];
 ```
+##属性设置 
+
+self.videoPlayer.moviewControlMode = MPMovieControlModeDefault;
+
+MPMovieControlModeDefault            显示播放/暂停、音量和时间控制 
+MPMovieControlModeVolumeOnly         只显示音量控制 
+MPMovieControlModeHidden             没有控制面板
+
