@@ -93,4 +93,7 @@ secretkey等变量直接写入代码中，仅供测试使用。
          
      }];
 ```
-##播放器
+##SDK使用
+
+* PLVMoviePlayerController播放器
+* 自定义皮肤播放器
