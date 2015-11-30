@@ -7,9 +7,17 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 1. 弹出浮动窗口，视频不设置在任何viewcontroller
 
 ```objective-c
-    self.videoPlayer = [[SkinVideoViewController alloc] initWithFrame:CGRectMake(0, 0, 320, 240)];
-    [self.videoPlayer setVid:@""];
-    [self.videoPlayer showInWindow];
+    if (!self.videoController) {
+        
+        self.videoController = [[SkinVideoViewController alloc] initWithFrame:CGRectMake(0, 0, 320, 240)];
+        __weak typeof(self)weakSelf = self;
+        [self.videoController setDimissCompleteBlock:^{
+            [weakSelf.videoController stop];
+            weakSelf.videoController = nil;
+        }];
+        [self.videoController showInWindow];
+    }
+    [self.videoController setVid:@""];
 ```
 2. 在viewController上放置视频播放器
 
