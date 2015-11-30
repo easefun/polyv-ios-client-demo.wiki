@@ -111,5 +111,6 @@ secretkey等变量直接写入代码中，仅供测试使用。
 
 ### 视频上传
 
+<a href="https://github.com/easefun/polyv-ios-sdk/wiki/upload">视频上传参考 </a>
 
 
