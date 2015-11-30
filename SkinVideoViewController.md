@@ -4,7 +4,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 你可以通过两种方式来展示视频
 
-1. 弹出浮动窗口，视频不设置在任何viewcontroller
+* 弹出浮动窗口，视频不设置在任何viewcontroller
 
 ```objective-c
     if (!self.videoController) {
@@ -20,7 +20,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     [self.videoController setVid:@""];
 ```
 
-2. 在viewController上放置视频播放器
+* 在viewController上放置视频播放器
 
 ```objective-c
     self.videoPlayer = [[SkinVideoViewController alloc] initWithFrame:CGRectMake(0, 0, 320, 240)];
@@ -30,6 +30,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     [self.videoPlayer setVid:@""];
 ```
  
+
 
 
 
