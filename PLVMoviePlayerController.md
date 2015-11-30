@@ -116,7 +116,9 @@ getVid 当前播放的视频的vid
 
 ##事件通知
 
-要收到播放器播放中各种事件通知，需要设置接收事件类型，例如:
+### 通知设置
+
+要收到播放器播放中各种事件通知，需要设置接收事件类型，例如设置加载完成事件:
 
 ```objective-c
     //设置视频网络加载状态改变
@@ -141,6 +143,10 @@ getVid 当前播放的视频的vid
 
 ```
 
+
+
+### 通知类型
+
 * MPMoviePlayerScalingModeDidChangeNotification	    视频缩放填充模式发生改变
 * MPMoviePlayerPlaybackDidFinishNotification	    视频播放完成或用户手动退出，具体完成原因可以通过通知userInfo中的key为MPMoviePlayerPlaybackDidFinishReasonUserInfoKey的对象获取
 * MPMoviePlayerPlaybackStateDidChangeNotification	    播放状态改变，可配合playbakcState属性获取具体状态
@@ -158,3 +164,18 @@ getVid 当前播放的视频的vid
 * MPMovieNaturalSizeAvailableNotification	    确定了媒体的实际尺寸后
 * MPMoviePlayerThumbnailImageRequestDidFinishNotification	    缩略图请求完成之后
 * MPMediaPlaybackIsPreparedToPlayDidChangeNotification	    做好播放准备后
+
+_具体播放失败，卡顿等事件获取，可以参考polyv-ios-sdk-demo项目的SkinVideoViewController_
+
+
+## 调节明亮度，音量
+
+```objective-c
+//0 .. 1.0, 0为最小值 1.0为最大值
+[[MPMusicPlayerController applicationMusicPlayer] setVolume:0];
+
+[[UIScreen mainScreen] setBrightness:0];
+
+```
+
+
