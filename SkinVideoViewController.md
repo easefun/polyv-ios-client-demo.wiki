@@ -29,7 +29,27 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     [self.videoPlayer setParentViewController:self];
     [self.videoPlayer setVid:@""];
 ```
+##方法
+
+- (instancetype)initWithFrame:(CGRect)frame;  初始化大小
+
+- (void)showInWindow;  浮动弹出窗口
+
+- (void)dismiss; 关闭浮动显示窗口
  
+- (void)setVid:(NSString *)vid; 设置要播放的vid
+
+- (void)setLocalMp4:(NSString*)vid level:(int)level; 设置本地已下载的mp4
+
+- (void)enableDanmu:(BOOL)enable; 启动弹幕
+
+- (void)setHeadTitle:(NSString*)headtitle; 设置播放器头部显示标题
+
+- (void)setNavigationController:(UINavigationController*)navigationController; 如果播放器设置在用navigationController push出来的viewcontroller里面，需要把navigationController设置进来，点击左上角返回按钮，才可以执行popViewControllerAnimated
+
+- (void)setParentViewController:(UIViewController*)viewController;  播放器所在的父窗口
+
+- (void)setParam1:(NSString*)param1;  额外参数，用来跟踪出错用户
 
 
 
