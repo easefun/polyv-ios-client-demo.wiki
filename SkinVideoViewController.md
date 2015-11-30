@@ -19,6 +19,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     }
     [self.videoController setVid:@""];
 ```
+
 2. 在viewController上放置视频播放器
 
 ```objective-c
