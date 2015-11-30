@@ -107,6 +107,8 @@ secretkey等变量直接写入代码中，仅供测试使用。
 
 ### 视频下载
 
+视频下载器支持断点续传，后台下载，<a href="https://github.com/easefun/polyv-ios-sdk/wiki/download">具体说明</a>
+
 ### 视频上传
 
 
