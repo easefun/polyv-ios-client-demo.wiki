@@ -13,6 +13,19 @@ polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权�
 
 * 选择项目->Build Phases->Link Binary With Libraries，点击下方+号，分别添加`MobileCoreServices.framework`,`SystemConfiguration.framework`,`libz.dylib`,`libsqlite3.0.dylib`
 
+##iOS 9
+iOS 9只允许访问https内容，需要特殊配置下。
+
+右键点击项目的plist文件->Open As Source Code:
+```xml
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+```
+加入以上内容，允许app访问http内容。
+
 ##PolyvSettings初始化
 
 初始化最好写在AppDelegate里面，避免执行initVideoSettings多次。
@@ -37,5 +50,47 @@ polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权�
 secretkey等变量直接写入代码中，仅供测试使用。
 实际使用中，建议从app服务器获取加密后的token，在app解密后再做初始化操作。
 
+以下演示如何从web服务器访问获取加密后的key，并且解密初始化，其中key和vi需要服务器加密端和app协商一致。
 
+```objective-c
+    NSString* urlstring = [NSString stringWithFormat:@"http://token.myapp.com/encrypted"];
+    NSURL* url = [NSURL URLWithString:urlstring];
+    NSMutableURLRequest* request = [NSMutableURLRequest requestWithURL:url cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:10.0];
+    [request setHTTPMethod:@"GET"];
+    
+    [NSURLConnection
+     sendAsynchronousRequest:request
+     queue:[[NSOperationQueue alloc] init]
+     completionHandler:^(NSURLResponse *response,
+                         NSData *data,
+                         NSError *error)
+     {
+         NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
+         
+         if ([data length] >0 && error == nil && [httpResponse statusCode] == 200)
+         {
+			 Byte iv[] = { ... };
+			 NSString * key = @"";
+             
+			              NSData*decryptedData = [PolyvUtil AES128DecryptedDataWithKey:@"" iv:iv data:data];
+			              NSDictionary * jsondata = [NSJSONSerialization
+			                                         JSONObjectWithData:decryptedData
+			                                         options:0
+			                                         error:&error];
+			              NSString* userId = [jsondata objectForKey:@"userId"];
+			              NSString* readtoken = [jsondata objectForKey:@"readtoken"];
+			              NSString* writetoken = [jsondata objectForKey:@"writetoken"];
+			              NSString* secretkey = [jsondata objectForKey:@"secretkey"];
+                          [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+    //执行初始化
+                          [[PolyvSettings sharedInstance] initVideoSettings:secretkey Readtoken:readtoken Writetoken:@writetoken UserId:userId];
+             
+         }
+         else
+         {
+             NSLog(@"获取token失败");
+		 }
+         
+     }];
+```
 ##播放器
