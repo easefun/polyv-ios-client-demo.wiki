@@ -1,4 +1,4 @@
-Polyv iOS sdk集成指南
+Polyv iOS SDK集成指南
 --
 
 ##SDK更新说明
