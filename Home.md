@@ -95,5 +95,5 @@ secretkey等变量直接写入代码中，仅供测试使用。
 ```
 ##SDK使用
 
-* PLVMoviePlayerController播放器
+* <a href="https://github.com/easefun/polyv-ios-sdk/wiki/PLVMoviePlayerController">PLVMoviePlayerController播放器</a>
 * 自定义皮肤播放器
