@@ -30,9 +30,9 @@ initWithLocalMp4 播放本地mp4，mp4必须下载完成
 
 videoInfoDidLoaded 视频信息加载完成会执行此方法，同时发出NotificationVideoInfoLoaded通知
 
-getPid
+getPid 当前播放的sessionId
 
-getVid
+getVid 当前播放的视频的vid
 
 ##创建和初始化对象
 
@@ -62,11 +62,109 @@ getVid
   [self.view addSubview:self.videoPlayer.view];
   [self.videoPlayer.view setFrame:CGRectMake(0,0,320,240)];
 ```
-##属性设置 
 
-self.videoPlayer.moviewControlMode = MPMovieControlModeDefault;
+###控制播放
 
-MPMovieControlModeDefault            显示播放/暂停、音量和时间控制 
-MPMovieControlModeVolumeOnly         只显示音量控制 
-MPMovieControlModeHidden             没有控制面板
+* 准备播放 加载视频数据到缓存，当调用play方法时如果没有准备好会自动调用此方法
 
+> - (void) prepareToPlay
+
+* 播放
+
+> - (void)play;
+
+* 暂停
+
+> - (void)pause;
+
+* 停止
+
+> - (void)stop;
+
+* 向前定位
+
+> - (void)beginSeekingForward
+
+* 向后定位
+
+> - (void) beginSeekingBackward
+
+* 停止快进/快退
+
+> - (void) endSeeking
+
+* seek到某个时间点，参数：秒
+
+> - (void) setCurrentPlaybackTime
+
+* 设置播放速率，默认1为正常播放速率
+
+> - (void) setCurrentPlaybackRate
+
+
+##访问视频时长
+
+* 视频总长度(秒)
+>@property(nonatomic, readonly) NSTimeInterval duration
+
+* 视频可播放时长，进度条已经缓存部分(秒)
+>@property(nonatomic, readonly) NSTimeInterval playableDuration
+
+* 当前播放进度的秒数(秒)
+> @property(nonatomic) NSTimeInterval currentPlaybackTime;
+
+
+##事件通知
+
+要收到播放器播放中各种事件通知，需要设置接收事件类型，例如:
+
+```objective-c
+    //设置视频网络加载状态改变
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(movieLoadStateDidChange:)
+                                                 name:MPMoviePlayerLoadStateDidChangeNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(moviePlayBackDidFinish:)
+                                                 name:MPMoviePlayerPlaybackDidFinishNotification
+                                               object:nil];
+      
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(moviePlayerPlaybackStateDidChangeNotification:)
+                                                 name:MPMoviePlayerPlaybackStateDidChangeNotification
+                                               object:nil];
+
+...
+
+- (void) movieLoadStateDidChange:(NSNotification*)notification
+{
+
+    MPMoviePlayerController *moviePlayer = [notification object];
+ 
+    if ([moviePlayer loadState] != MPMovieLoadStateUnknown) {
+        NSLog(@"视频加载完成了");
+        
+    }
+    
+}
+
+```
+
+* MPMoviePlayerScalingModeDidChangeNotification	    视频缩放填充模式发生改变
+* MPMoviePlayerPlaybackDidFinishNotification	    视频播放完成或用户手动退出，具体完成原因可以通过通知userInfo中的key为MPMoviePlayerPlaybackDidFinishReasonUserInfoKey的对象获取
+* MPMoviePlayerPlaybackStateDidChangeNotification	    播放状态改变，可配合playbakcState属性获取具体状态
+* MPMoviePlayerLoadStateDidChangeNotification	    视频网络加载状态改变
+* MPMoviePlayerNowPlayingMovieDidChangeNotification	    当前播放的媒体内容发生改变
+* MPMoviePlayerWillEnterFullscreenNotification	    将要进入全屏
+* MPMoviePlayerDidEnterFullscreenNotification	    进入全屏后
+* MPMoviePlayerWillExitFullscreenNotification	    将要退出全屏
+* MPMoviePlayerDidExitFullscreenNotification	    退出全屏后
+* MPMoviePlayerIsAirPlayVideoActiveDidChangeNotification	    当媒体开始通过AirPlay播放或者结束AirPlay播放
+* MPMoviePlayerReadyForDisplayDidChangeNotification	    视频显示状态改变
+* MPMovieMediaTypesAvailableNotification	    确定了媒体可用类型后
+* MPMovieSourceTypeAvailableNotification	    确定了媒体来源后
+* MPMovieDurationAvailableNotification	    确定了媒体播放时长后
+* MPMovieNaturalSizeAvailableNotification	    确定了媒体的实际尺寸后
+* MPMoviePlayerThumbnailImageRequestDidFinishNotification	    缩略图请求完成之后
+* MPMediaPlaybackIsPreparedToPlayDidChangeNotification	    做好播放准备后
