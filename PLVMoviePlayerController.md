@@ -1,0 +1,4 @@
+PLVMoviePlayerController播放器
+--
+
+播放器PLVMoviePlayerController继承了iOS的MPMoviePlayerController，有MPMoviePlayerController所有属性和方法，可以直接当MPMoviePlayerController来使用。
