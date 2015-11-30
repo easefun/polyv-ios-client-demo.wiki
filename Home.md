@@ -95,7 +95,19 @@ secretkey等变量直接写入代码中，仅供测试使用。
 ```
 ##SDK使用
 
-sdk的大部分调用演示都在 https://github.com/easefun/polyv-ios-client-demo 里面包括了，可以下载demo项目参考。
+### demo项目
 
-* <a href="https://github.com/easefun/polyv-ios-sdk/wiki/PLVMoviePlayerController">PLVMoviePlayerController播放器</a>
-* <a href="https://github.com/easefun/polyv-ios-sdk/wiki/SkinVideoViewController">自定义皮肤播放器</a>
+   sdk的大部分调用演示都在 https://github.com/easefun/polyv-ios-client-demo 里面包括了，可以下载demo项目参考。
+
+### sdk视频播放器分两种：
+
+1. <a href="https://github.com/easefun/polyv-ios-sdk/wiki/PLVMoviePlayerController">PLVMoviePlayerController播放器</a>
+
+2. <a href="https://github.com/easefun/polyv-ios-sdk/wiki/SkinVideoViewController">自定义皮肤播放器</a>
+
+### 视频下载
+
+### 视频上传
+
+
+
