@@ -1,5 +1,13 @@
 Polyv iOS sdk集成文档
 --
+
+##SDK更新说明
+
+2015-11-30
+
+* 增加PvUrlSessionDownload，实现后台下载
+
+
 ##简介
 polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权，播放，下载，上传等问题。
 
