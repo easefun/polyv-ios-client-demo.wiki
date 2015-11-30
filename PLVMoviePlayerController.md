@@ -178,4 +178,15 @@ _具体播放失败，卡顿等事件获取，可以参考polyv-ios-sdk-demo项�
 
 ```
 
+##记录当前进度
+
+记录当前播放进度的操作比较简单，在viewcontroller关闭之前，记录下videoPlayer.currentPlaybackTime，可以保存在网络，也可以在本地的sqllite，跟当前用户，vid，进度做个对应。
+
+每当用户进入当前vid，查询到有保存currentPlaybackTime，假设播放记录为40秒，那么播放器就做一次调用:
+
+```objective-c
+
+[self.videoPlayer setCurrentPlaybackTime:40];
+
+```
 
