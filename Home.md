@@ -107,7 +107,9 @@ secretkey等变量直接写入代码中，仅供测试使用。
 
    sdk的大部分调用演示都在 https://github.com/easefun/polyv-ios-client-demo 里面包括了，可以下载demo项目参考。
 
-### sdk视频播放器分两种：
+### SDK 视频播放器
+
+播放器分两种：
 
 1. <a href="https://github.com/easefun/polyv-ios-sdk/wiki/PLVMoviePlayerController">PLVMoviePlayerController播放器</a>
 
@@ -118,6 +120,8 @@ secretkey等变量直接写入代码中，仅供测试使用。
 视频下载器支持断点续传，后台下载，<a href="https://github.com/easefun/polyv-ios-sdk/wiki/download">具体说明</a>
 
 ### 视频上传
+
+上传通过http上传，支持断点续传
 
 <a href="https://github.com/easefun/polyv-ios-sdk/wiki/upload">视频上传参考 </a>
 
