@@ -178,6 +178,8 @@ _具体播放失败，卡顿等事件获取，可以参考polyv-ios-sdk-demo项�
 
 ```
 
+
+<a name="xubo"></a>
 ##自动续播
 
 自动续播是常见的操作，记录上一次播放进度，下一次进入自动跳到当前进度。
@@ -191,4 +193,3 @@ _具体播放失败，卡顿等事件获取，可以参考polyv-ios-sdk-demo项�
 [self.videoPlayer setCurrentPlaybackTime:40];
 
 ```
-
