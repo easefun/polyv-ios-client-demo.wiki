@@ -62,6 +62,10 @@ getVid 当前播放的视频的vid
   [self.view addSubview:self.videoPlayer.view];
   [self.videoPlayer.view setFrame:CGRectMake(0,0,320,240)];
 ```
+###离线播放
+
+如果通过下载器下载了视频，播放器会自动切到已下载的视频播放离线视频，离线视频删除了的话，也会自动切入在线播放模式。
+
 
 ###控制播放
 
