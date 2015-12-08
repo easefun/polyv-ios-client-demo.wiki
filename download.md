@@ -9,6 +9,8 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
 
 这里只演示如何使用PvUrlSessionDownload下载视频。
 
+PvUrlSessionDownload只能同时下载单个视频，多个视频下载，需要一个完成之后再接下一个。
+
 调用方式：
 ```objective-c
     _vid = @"";
