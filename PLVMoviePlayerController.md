@@ -26,8 +26,6 @@ getLevel 获取当前视频的有多少个码率
 
 switchLevel 切换码率
 
-initWithLocalMp4 播放本地mp4，mp4必须下载完成
-
 videoInfoDidLoaded 视频信息加载完成会执行此方法，同时发出NotificationVideoInfoLoaded通知
 
 getPid 当前播放的sessionId
@@ -66,7 +64,7 @@ getVid 当前播放的视频的vid
 
 加密视频：如果通过下载器下载了视频，播放器会自动切到已下载的视频播放离线视频，离线视频删除了的话，也会自动切入在线播放模式。
 
-非加密视频：非加密视频使用mp4，播放本地文件，初始化要用initWithLocalMp4。
+非加密视频：跟加密视频一样
 
 ###控制播放
 
