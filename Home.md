@@ -15,6 +15,8 @@ Polyv iOS SDK集成指南
 ##简介
 polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权，播放，下载，上传等问题。
 
+完整可运行demo可以在此处下载：https://github.com/easefun/polyv-ios-client-demo
+
 ##开发前准备
 需要在保利威视后台打开系统设置->接口API，找到`userId`,`writetoken`,`readtoken`,`secretkey`
 
