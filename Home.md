@@ -3,6 +3,10 @@ Polyv iOS SDK集成指南
 
 ##SDK更新说明
 
+2015-12-29
+
+* 修复视频旋转问题，视频上传修改为只返回vid
+
 2015-11-30
 
 * 增加PvUrlSessionDownload，实现后台下载
