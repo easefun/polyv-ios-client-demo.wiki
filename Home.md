@@ -107,6 +107,27 @@ secretkey等变量直接写入代码中，仅供测试使用。
          
      }];
 ```
+
+Polyv提供的解决方案：
+
+在Polyv后端系统设置拷贝“app sdk加密串”保存到自己网站上，设置访问权限，本例为 http://demo.polyv.net/demo/appkey.php
+
+```objective-c
+    NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey.php"]];
+    NSArray*config =[PolyvUtil decryptUserConfig:data];
+    if ([config count]!=4) {
+        NSLog(@"加载token失败");
+        
+    }else{
+        [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+        [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+    }
+    
+``
+
+
+
+
 ##SDK使用
 
 ### demo项目
@@ -130,5 +151,4 @@ secretkey等变量直接写入代码中，仅供测试使用。
 上传通过http上传，支持断点续传
 
 <a href="https://github.com/easefun/polyv-ios-sdk/wiki/upload">视频上传参考 </a>
-
 
