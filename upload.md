@@ -115,31 +115,22 @@ Polyv video Upload
     };
 }
 
-- (void(^)(NSData* serverResponse))resultBlock
-{
-    return ^(NSData* serverResponse) {
-        
-        [self.chooseFileButton setEnabled:YES];
-        [self.imageOverlay setHidden:YES];
-        self.imageView.alpha = 1;
-        NSString* serverResponseTxt= [[NSString alloc] initWithData:serverResponse encoding:NSUTF8StringEncoding];
-        
 
-        NSError *e = nil;
-        NSArray *jsonArray = [NSJSONSerialization JSONObjectWithData: [serverResponseTxt dataUsingEncoding:NSUTF8StringEncoding] options: NSJSONReadingMutableContainers error: &e];
+- (void(^)(NSString* vid))resultBlock
+{
+    return ^(NSString* vid) {
+         dispatch_async(dispatch_get_main_queue(), ^{
+             [self.chooseFileButton setEnabled:YES];
+             [self.imageOverlay setHidden:YES];
+             self.imageView.alpha = 1;
+
+             [self.urlTextView setText:vid];
+             
+             NSLog(@"%@",vid);
         
-        if (!jsonArray) {
-            NSLog(@"Error parsing JSON: %@", e);
-        } else {
-            for(NSDictionary *item in jsonArray) {
-                NSLog(@"Item: %@", item);
-            }
-        }
-        
-        
-        [self.urlTextView setText:serverResponseTxt];
-        
-        NSLog(@"%@",serverResponseTxt);
+         
+         });
+       
 
         
        
