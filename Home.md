@@ -123,7 +123,7 @@ Polyv提供的解决方案：
         [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
     }
     
-``
+```
 
 
 
