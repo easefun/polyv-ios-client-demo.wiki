@@ -15,7 +15,7 @@ PvUrlSessionDownload只能同时下载单个视频，多个视频下载，需要
 ```objective-c
     _vid = @"";
     //初始化下载器
-    _downloader = [PvUrlSessionDownload sharedInstance];
+    _downloader = [[PvUrlSessionDownload alloc]initWithVid:_vid level:1];
     //设置下载代理为自身，需要实现四个代理方法
     [_downloader setDownloadDelegate:self];
    
@@ -35,7 +35,7 @@ PvUrlSessionDownload只能同时下载单个视频，多个视频下载，需要
     }];
     //开始下载流畅码率视频，level的取值分别为流畅 1，高清 2，超清3
     //如果设置的码率不存在，就会下载默认最高清的码率，该码率参数可以通过_downloader.level获得
-     [_downloader startNewDownlaodVideo:_vid level:1];
+     [_downloader start];
 ```
 
 代理方法设置
