@@ -39,9 +39,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
  
 - (void)setVid:(NSString *)vid; 设置要播放的vid
 
-- (void)setLocalMp4:(NSString*)vid level:(int)level; 设置本地已下载的mp4
-
-- (void)enableDanmu:(BOOL)enable; 启动弹幕
+- (void)enableTeaser:(BOOL)enable;设置是否播放片头
 
 - (void)setHeadTitle:(NSString*)headtitle; 设置播放器头部显示标题
 
