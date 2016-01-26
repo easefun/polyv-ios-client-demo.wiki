@@ -50,5 +50,16 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 - (void)setParam1:(NSString*)param1;  额外参数，用来跟踪出错用户
 
 
+##设置通知监听
+
+播放器所在viewcontroller需要设置和取消监听播放事件通知
+
+-(void)viewWillAppear:(BOOL)animated{
+    [self.videoPlayer configObserver];
+}
+
+-(void)viewDidDisappear:(BOOL)animated {
+ [self.videoPlayer cancelObserver];
+}
 
 
