@@ -10,6 +10,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     if (!self.videoController) {
         
         self.videoController = [[SkinVideoViewController alloc] initWithFrame:CGRectMake(0, 0, 320, 240)];
+        [self.videoPlayer configObserver];
         __weak typeof(self)weakSelf = self;
         [self.videoController setDimissCompleteBlock:^{
             [weakSelf.videoController stop];
@@ -54,6 +55,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 播放器所在viewcontroller需要设置和取消监听播放事件通知
 
+```objective-c
 -(void)viewWillAppear:(BOOL)animated{
     [self.videoPlayer configObserver];
 }
@@ -62,4 +64,4 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
  [self.videoPlayer cancelObserver];
 }
 
-
+```
