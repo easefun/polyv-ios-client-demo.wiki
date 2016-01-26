@@ -15,6 +15,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
         [self.videoController setDimissCompleteBlock:^{
             [weakSelf.videoController stop];
             weakSelf.videoController = nil;
+            
         }];
         [self.videoController showInWindow];
     }
