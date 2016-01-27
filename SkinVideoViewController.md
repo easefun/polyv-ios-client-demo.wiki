@@ -48,7 +48,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 - (void)setHeadTitle:(NSString*)headtitle; 设置播放器头部显示标题
 
--(void)setLogo:(UIImage*)image location:(int)location size:(CGSize)size alpha:(CGFloat)alpha;设置播放器logo
+- (void)setLogo:(UIImage*)image location:(int)location size:(CGSize)size alpha:(CGFloat)alpha;设置播放器logo
 
 - (void)setNavigationController:(UINavigationController*)navigationController; 如果播放器设置在用navigationController push出来的viewcontroller里面，需要把navigationController设置进来，点击左上角返回按钮，才可以执行popViewControllerAnimated
 
