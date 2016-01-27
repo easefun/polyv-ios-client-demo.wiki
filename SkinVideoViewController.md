@@ -71,3 +71,15 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 }
 
 ```
+
+##全屏回调
+
+```objective-c
+[self.videoPlayer setFullscreenBlock:^{
+        NSLog(@"全屏了");
+    }];
+    [self.videoPlayer setShrinkscreenBlock:^{
+        NSLog(@"小屏");
+    }];
+
+```
