@@ -86,5 +86,8 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 ##自动续播
 
+```ojective-c
 [self.videoPlayer setWatchStartTime:sec];
+
+```
 
