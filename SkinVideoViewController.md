@@ -62,32 +62,60 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 播放器所在viewcontroller需要设置和取消监听播放事件通知
 
 ```objective-c
--(void)viewWillAppear:(BOOL)animated{
-    [self.videoPlayer configObserver];
-}
+    -(void)viewWillAppear:(BOOL)animated{
+        [self.videoPlayer configObserver];
+    }
 
--(void)viewDidDisappear:(BOOL)animated {
- [self.videoPlayer cancelObserver];
-}
+    -(void)viewDidDisappear:(BOOL)animated {
+     [self.videoPlayer cancelObserver];
+    }
 
 ```
 
 ##全屏回调
 
 ```objective-c
-[self.videoPlayer setFullscreenBlock:^{
-        NSLog(@"全屏了");
+    [self.videoPlayer setFullscreenBlock:^{
+       NSLog(@"全屏了");
     }];
     [self.videoPlayer setShrinkscreenBlock:^{
-        NSLog(@"小屏");
+       NSLog(@"小屏");
     }];
 
 ```
 
-##自动续播
+##播放/暂停回调
 
-```ojective-c
-[self.videoPlayer setWatchStartTime:sec];
+```objective-c
+    [self.videoPlayer setPlayButtonClickBlock:^{
+        NSLog(@"user click play button");
+    }];
+    [self.videoPlayer setPauseButtonClickBlock:^{
+        NSLog(@"user click pause button");
+    }];
+
+```
+
+##播放完成回调
+MPMoviePlayerPlaybackDidFinishNotification通知也会在切换清晰度时调用，所以不可以直接作为视频播放完成的判断依据。在播放器中提供一个接口判断视频播放完成
+```objective-c
+    [self.videoPlayer setWatchCompletedBlock:^{
+        NSLog(@"user watching completed");
+    }];
+
+```
+
+##自动续播(初始setVid时设置)
+
+```objective-c
+    [self.videoPlayer setWatchStartTime:sec];
+
+```
+
+##主动seek到某一播放位置(播放中)
+
+```objectiv-c
+    [self.videoPlayer setCurrentPlaybackTime:sec];
 
 ```
 
