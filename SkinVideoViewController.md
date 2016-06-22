@@ -114,7 +114,7 @@ MPMoviePlayerPlaybackDidFinishNotification通知也会在切换清晰度时调�
 
 ##主动seek到某一播放位置(播放中)
 
-```objectiv-c
+```objective-c
     [self.videoPlayer setCurrentPlaybackTime:sec];
 
 ```
