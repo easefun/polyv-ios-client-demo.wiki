@@ -52,7 +52,7 @@ polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权�
 完整可运行demo可以在此处下载：https://github.com/easefun/polyv-ios-client-demo
 
 ##开发前准备
-需要在保利威视后台打开系统设置->接口API，找到`userId`,`writetoken`,`readtoken`,`secretkey`
+登录保利威视后台，【设置】->【API接口】，复制SDK加密串到AppDelegate.m相关代码中进行PolyvSettings初始化配置，才能正确使用SDK里面的播放、下载和上传自己账号下的视频。
 
 
 ##安装
