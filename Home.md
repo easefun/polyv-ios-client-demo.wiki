@@ -80,12 +80,25 @@ iOS 9只允许访问https内容，需要特殊配置下。
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {    // Override point for customization after application launch.
-    //设置下载目录
+ 
+    // 配置sdk加密串 NSString *appKey1 = @"你的app sdk加密串";
+    NSString *appKey = @"iPGXfu3KLEOeCW4KXzkWGl1UYgrJP7hRxUfsJGldI6DEWJpYfhaXvMA+32YIYqAOocWd051v5XUAU17LoVlgZCSEVNkx11g7CxYadcFPYPozslnQhFjkxzzjOt7lUPsWF/CO2xt5xZemQCBkkSKLGA==";
+    NSData *data = [appKey dataUsingEncoding:NSUTF8StringEncoding];
+    NSArray *config =[PolyvUtil decryptUserConfig:data];
+    // 设置下载目录
     [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
-    //执行初始化
-    [[PolyvSettings sharedInstance] initVideoSettings:@"DFZhoOnkQf" Readtoken:@"nsJ7ZgQMN0-QsVkscukWt-qLfodxoDFm" Writetoken:@"Y07Q4yopIVXN83n-MPoIlirBKmrMPJu0" UserId:@"sl8da4jjbx"];
+    [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];    
     
-    
+    /* // 配置sdk加密串示例(从app服务器获取)
+    NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey.php"]];
+    NSArray*config =[PolyvUtil decryptUserConfig:data];
+    if ([config count]!=4) {
+        NSLog(@"加载token失败");
+    }else{
+        [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+        [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+    }  */
+
     return YES;
 }
 
@@ -95,7 +108,7 @@ iOS 9只允许访问https内容，需要特殊配置下。
      [[PolyvSettings sharedInstance]  reloadSettings];
 }
 ```
-secretkey等变量直接写入代码中，仅供测试使用。
+appKey等变量直接写入代码中，供测试使用。
 实际使用中，建议从app服务器获取加密后的token，在app解密后再做初始化操作。
 
 以下演示如何从web服务器访问获取加密后的key，并且解密初始化，其中key和vi需要服务器加密端和app协商一致。
