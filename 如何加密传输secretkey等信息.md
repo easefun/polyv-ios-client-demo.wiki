@@ -4,7 +4,7 @@ polyv sdk需要userid, readtoken, writetoken ,secretkey几个参数才能解密�
 
 为了防止app端嗅探这几个参数，需要对传输的内容加密，
 
-# 以下是php的例子：
+- 以下是php的例子：
 
 http://demo.polyv.net/demo/appkey2.php
 
@@ -30,7 +30,7 @@ echo(base64_encode($encrypted));
 ```
 
 
-# 在sdk里面获取已加密的内容
+- 在sdk里面获取已加密的内容
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -51,4 +51,4 @@ echo(base64_encode($encrypted));
   [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
 ```
 
-# Polyv后台提供的加密串只做演示使用，由于加密方式是固定的，所以容易被破解，正式使用要求自己做按以上方式做加密字符串。
+** Polyv后台提供的加密串只做演示使用，由于加密方式是固定的，所以容易被破解，正式使用要求自己做按以上方式做加密字符串。**
