@@ -2,7 +2,9 @@ polyv sdk需要userid, readtoken, writetoken ,secretkey几个参数才能解密�
 
 一般这些参数放在服务器上，app在启动之前从服务器获取到。
 
-为了防止app端嗅探这几个参数，需要对传输的内容加密，以下是php的例子：
+为了防止app端嗅探这几个参数，需要对传输的内容加密，
+
+- 以下是php的例子：
 
 http://demo.polyv.net/demo/appkey2.php
 
