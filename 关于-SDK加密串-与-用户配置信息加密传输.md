@@ -37,10 +37,10 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
 	NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
-	NSString *aeskey=@"1234567812345678";
-	NSString *ivstring=@"1234567812345678";
+	NSString *aeskey = @"1234567812345678";
+	NSString *ivstring = @"1234567812345678";
 	
-	NSString *base64String =[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+	NSString *base64String = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
 	NSString *newBase64String = [[base64String componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]]     componentsJoinedByString:@""];
 	NSData *decodedData = [[NSData alloc] initWithBase64EncodedString:newBase64String options:0];
 	NSData *bytes = [ivstring dataUsingEncoding:NSUTF8StringEncoding];
