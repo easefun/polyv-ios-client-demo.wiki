@@ -11,7 +11,7 @@ http://demo.polyv.net/demo/appkey2.php
 ```php
 <?php
 
-$privateKey = "1234567812345678";
+$privateKey = "1234567812345678";//用来加密传输内容的key，需要跟app里面解密的aeskey一致
 $iv     = "1234567812345678";
 
 
@@ -34,20 +34,21 @@ echo(base64_encode($encrypted));
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
-NSString*aeskey=@"1234567812345678";
-NSString*ivstring=@"1234567812345678";
+  NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
+  NSString*aeskey=@"1234567812345678";
+  NSString*ivstring=@"1234567812345678";
     
-NSString*base64String =[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-NSString *newBase64String = [[base64String componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]] componentsJoinedByString:@""];
-NSData *decodedData = [[NSData alloc] initWithBase64EncodedString:newBase64String options:0];
-NSData* bytes = [ivstring dataUsingEncoding:NSUTF8StringEncoding];
-Byte *iv = (Byte *)[bytes bytes];
-NSData*endata = [PolyvUtil AES128DecryptedDataWithKey:aeskey iv:iv data:decodedData];
-NSString * decryptString = [[NSString alloc] initWithData:endata encoding:NSUTF8StringEncoding];
-NSArray *config = [decryptString componentsSeparatedByString:@","];
-[[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
-[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+  NSString*base64String =[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+  NSString *newBase64String = [[base64String componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]]     componentsJoinedByString:@""];
+  NSData *decodedData = [[NSData alloc] initWithBase64EncodedString:newBase64String options:0];
+  NSData* bytes = [ivstring dataUsingEncoding:NSUTF8StringEncoding];
+  Byte *iv = (Byte *)[bytes bytes];
+  NSData*endata = [PolyvUtil AES128DecryptedDataWithKey:aeskey iv:iv data:decodedData];
+  NSString * decryptString = [[NSString alloc] initWithData:endata encoding:NSUTF8StringEncoding];
+  NSArray *config = [decryptString componentsSeparatedByString:@","];
+  //设置下载目录
+  [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+  [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
 ```
 
 
