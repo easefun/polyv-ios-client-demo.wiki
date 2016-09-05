@@ -1,5 +1,11 @@
-Polyv video Upload
+
 --
+
+**推荐使用新的上传SDK [polyv-ios-upload](https://github.com/easefun/polyv-ios-upload)，利用CDN服务器提高上传速度和稳定性能。**
+
+--
+
+# Polyv video Upload
 
 视频上传支持断点续传，以下代码演示如何把一个视频压缩，并且上传
 
