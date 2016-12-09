@@ -3,7 +3,7 @@
 
 ## 注意事项
 
-联系Polyv客服升级开通https播放，需要事先升级polyv的最新iOS sdk（v1.2），以及[android sdk（v1.0.31）](https://github.com/easefun/polyv-android-sdk-demo/releases/tag/v1.0.31)（如果有采用android sdk）。
+联系Polyv客服升级开通https播放，需要事先升级polyv的最新或[iOS sdk（v1.2）](https://github.com/easefun/polyv-ios-client-demo/releases/tag/v1.2)，以及[android sdk（v1.0.31）](https://github.com/easefun/polyv-android-sdk-demo/releases/tag/v1.0.31)（如果有采用android sdk）。
 
 如果没有升级sdk而开通https播放，因android sdk之前版本不支持https协议，客户端会出现无法播放视频的情况。
 
