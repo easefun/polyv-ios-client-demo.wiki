@@ -4,6 +4,8 @@ WWDC 16 中，Apple 表示从 2017 年 1 月 1 日起，所有的新提交 app �
 ## Polyv ATS 支持
 保利威视点播 iOS SDK 现已全面支持 ATS（App Transport Security），所有 API 以及视频文件都已使用 HTTPS 协议。用户需使用最新版本iOS SDK即可完成 ATS 升级。
 
+升级链接 -> https://github.com/easefun/polyv-ios-client-demo
+
 
 
 ## 特别配置
