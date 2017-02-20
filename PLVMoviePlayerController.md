@@ -4,6 +4,7 @@ PLVMoviePlayerController
 
 你可以通过URL或文件地址设置播放视频。
 例如：
+
 ```objective-c
 PLVMoviePlayerController *player =
         [[PLVMoviePlayerController alloc] initWithContentURL: myURL];

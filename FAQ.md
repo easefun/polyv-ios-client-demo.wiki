@@ -35,14 +35,7 @@ SkinVideoViewController播放器增加问答模块
         if (examShouldShow) {
             [self pause];
             [self showExam:examShouldShow];
-            
-            
         }
-        
-        
-        
     }
-    
-    
 }
 ```

@@ -36,7 +36,6 @@
                                           
                                           [self uploadVideoFromURL:outputURL];
                                       }];
-
          }
          else
          {
@@ -44,9 +43,6 @@
              
          }
     }];
-
-    
-
 ```
 
 压缩视频的代码
@@ -121,7 +117,6 @@
     };
 }
 
-
 - (void(^)(NSString* vid))resultBlock
 {
     return ^(NSString* vid) {
@@ -135,19 +130,11 @@
              NSLog(@"%@",vid);
         
          
-         });
-       
-
-        
-       
-        
-        
-        
-        
+         });        
     };
 }
 
 ```
 
 
-以上代码可以参考:[UploadDemoViewController](https://github.com/easefun/polyv-ios-client-demo/blob/master/polyvSDK/UploadDemoViewController.m)
+以上代码可以参考：[UploadDemoViewController](https://github.com/easefun/polyv-ios-client-demo/blob/master/polyvSDK/Classes/UploadDemo/UploadDemoViewController.m)

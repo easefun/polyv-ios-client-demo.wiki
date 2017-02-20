@@ -34,7 +34,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
     [self.videoPlayer setLogo:logo location:PvLogoLocationTopLeft size:CGSizeMake(70,30) alpha:0.8];
     [self.videoPlayer setVid:@""];
 ```
-##方法
+## 方法
 
 - (instancetype)initWithFrame:(CGRect)frame;  初始化大小
 
@@ -57,7 +57,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 - (void)setParam1:(NSString*)param1;  额外参数，用来跟踪出错用户
 
 
-##设置通知监听
+## 设置通知监听
 
 播放器所在viewcontroller需要设置和取消监听播放事件通知
 
@@ -72,7 +72,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 ```
 
-##全屏回调
+## 全屏回调
 
 ```objective-c
     [self.videoPlayer setFullscreenBlock:^{
@@ -84,7 +84,7 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 ```
 
-##播放/暂停回调
+## 播放/暂停回调
 
 ```objective-c
     [self.videoPlayer setPlayButtonClickBlock:^{
@@ -96,8 +96,10 @@ SkinVideoViewController是继承了PLVMoviePlayerController的播放器，实现
 
 ```
 
-##播放完成回调
+## 播放完成回调
+
 MPMoviePlayerPlaybackDidFinishNotification通知也会在切换清晰度时调用，所以不可以直接作为视频播放完成的判断依据。在播放器中提供一个接口判断视频播放完成
+
 ```objective-c
     [self.videoPlayer setWatchCompletedBlock:^{
         NSLog(@"user watching completed");
@@ -105,14 +107,14 @@ MPMoviePlayerPlaybackDidFinishNotification通知也会在切换清晰度时调�
 
 ```
 
-##自动续播(初始setVid时设置)
+## 自动续播(初始setVid时设置)
 
 ```objective-c
     [self.videoPlayer setWatchStartTime:sec];
 
 ```
 
-##主动seek到某一播放位置(播放中)
+## 主动seek到某一播放位置(播放中)
 
 ```objective-c
     [self.videoPlayer setCurrentPlaybackTime:sec];

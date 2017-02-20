@@ -50,15 +50,12 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
 - (void) downloadDidFinished:(PvUrlSessionDownload*)downloader withVid: (NSString *) vid{
   
 }
+//下载失败
 - (void) dataDownloadFailed:(PvUrlSessionDownload*)downloader withVid: (NSString *) vid reason:(NSString *)reason{
- //下载失败
-    
 }
-
+//下载进度
 - (void) dataDownloadAtPercent:(PvUrlSessionDownload*)downloader withVid:(NSString*)vid percent:(NSNumber *) percent{
-    //下载进度
 }
-
 ```
 
 要实现后端下载，需要在AppDelegate里面做一些配置
