@@ -12,9 +12,8 @@ polyv-ios-sdk替开发者解决在iOS下开发保利威视视频应用的授权�
 
 ## 安装
 
-* 下载本项目zip包解压，将libpolyvSDK.a和libpolyvSDK目录拖动到自己项目中.
-
-* 选择项目->Build Phases->Link Binary With Libraries，点击下方+号，分别添加以下库：
+1. 下载本项目zip包解压，将 libpolyvSDK 目录拖动到自己项目中；
+2. 选择项目->Build Phases->Link Binary With Libraries，点击下方+号，分别添加以下库：
 
 - `MobileCoreServices.framework`
 - `SystemConfiguration.framework`
