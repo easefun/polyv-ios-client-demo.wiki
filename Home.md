@@ -41,39 +41,40 @@ iOS 9只允许访问https内容，需要特殊配置下。
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{    // Override point for customization after application launch.
- 
-// 配置下载目录
+{
+	// 配置下载目录
 	[PolyvSettings.sharedInstance setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
 	// 配置日志等级
 	[PolyvSettings.sharedInstance setLogLevel:PLVLogLevelAll];
 	// 开启 HttpDNS 功能
 	[PolyvSettings.sharedInstance setHttpDNSEnable:YES];
-
-    // 配置sdk加密串 NSString *appKey1 = @"你的app sdk加密串";
-    NSString *appKey = @"iPGXfu3KLEOeCW4KXzkWGl1UYgrJP7hRxUfsJGldI6DEWJpYfhaXvMA+32YIYqAOocWd051v5XUAU17LoVlgZCSEVNkx11g7CxYadcFPYPozslnQhFjkxzzjOt7lUPsWF/CO2xt5xZemQCBkkSKLGA==";
-    NSData *data = [appKey dataUsingEncoding:NSUTF8StringEncoding];
-    NSArray *config =[PolyvUtil decryptUserConfig:data];
-
-    [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];    
-    
-    /* // 配置sdk加密串示例(从app服务器获取)
-    NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey.php"]];
-    NSArray*config =[PolyvUtil decryptUserConfig:data];
-    if ([config count]!=4) {
-        NSLog(@"加载token失败");
-    }else{
-
-        [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
-    }  */
-
-    return YES;
+	
+	// 配置sdk加密串
+	// NSString *appKey = @"你的app sdk加密串";
+	NSString *appKey = @"iPGXfu3KLEOeCW4KXzkWGl1UYgrJP7hRxUfsJGldI6DEWJpYfhaXvMA+32YIYqAOocWd051v5XUAU17LoVlgZCSEVNkx11g7CxYadcFPYPozslnQhFjkxzzjOt7lUPsWF/CO2xt5xZemQCBkkSKLGA==";
+	// 使用默认加密秘钥和加密向量解密 sdk加密串
+	NSArray *config = [PolyvUtil decryptUserConfig:[appKey dataUsingEncoding:NSUTF8StringEncoding]];
+	[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+	
+	// 配置sdk加密串示例(使用网络接口)
+	/*
+	NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"https://demo.polyv.net/demo/appkey.php"]];
+	NSArray*config =[PolyvUtil decryptUserConfig:data];
+	if ([config count]!=4) {
+		NSLog(@"加载token失败");
+	}else{
+		[[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+		[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+	}
+	 */
+	
+	return YES;
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
-    //重载设置
-     [[PolyvSettings sharedInstance]  reloadSettings];
+	//重载设置
+	[[PolyvSettings sharedInstance]  reloadSettings];
 }
 ```
 
@@ -82,45 +83,45 @@ appKey等变量直接写入代码中，供测试使用。实际使用中，建�
 以下演示如何从web服务器访问获取加密后的key，并且解密初始化，其中key和vi需要服务器加密端和app协商一致。
 
 ```objective-c
-    NSString* urlstring = [NSString stringWithFormat:@"http://token.myapp.com/encrypted"];
-    NSURL* url = [NSURL URLWithString:urlstring];
-    NSMutableURLRequest* request = [NSMutableURLRequest requestWithURL:url cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:10.0];
-    [request setHTTPMethod:@"GET"];
-    
-    [NSURLConnection
-     sendAsynchronousRequest:request
-     queue:[[NSOperationQueue alloc] init]
-     completionHandler:^(NSURLResponse *response,
-                         NSData *data,
-                         NSError *error)
-     {
-         NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
-         
-         if ([data length] >0 && error == nil && [httpResponse statusCode] == 200)
-         {
+	NSString* urlstring = [NSString stringWithFormat:@"http://token.myapp.com/encrypted"];
+	NSURL* url = [NSURL URLWithString:urlstring];
+	NSMutableURLRequest* request = [NSMutableURLRequest requestWithURL:url cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:10.0];
+	[request setHTTPMethod:@"GET"];
+	
+	[NSURLConnection
+	 sendAsynchronousRequest:request
+	 queue:[[NSOperationQueue alloc] init]
+	 completionHandler:^(NSURLResponse *response,
+						 NSData *data,
+						 NSError *error)
+	 {
+		 NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
+		 
+		 if ([data length] >0 && error == nil && [httpResponse statusCode] == 200)
+		 {
 			 Byte iv[] = { ... };
 			 NSString * key = @"";
-             
-			              NSData*decryptedData = [PolyvUtil AES128DecryptedDataWithKey:@"" iv:iv data:data];
-			              NSDictionary * jsondata = [NSJSONSerialization
-			                                         JSONObjectWithData:decryptedData
-			                                         options:0
-			                                         error:&error];
-			              NSString* userId = [jsondata objectForKey:@"userId"];
-			              NSString* readtoken = [jsondata objectForKey:@"readtoken"];
-			              NSString* writetoken = [jsondata objectForKey:@"writetoken"];
-			              NSString* secretkey = [jsondata objectForKey:@"secretkey"];
-                          [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
-    //执行初始化
-                          [[PolyvSettings sharedInstance] initVideoSettings:secretkey Readtoken:readtoken Writetoken:@writetoken UserId:userId];
-             
-         }
-         else
-         {
-             NSLog(@"获取token失败");
+			 
+						  NSData*decryptedData = [PolyvUtil AES128DecryptedDataWithKey:@"" iv:iv data:data];
+						  NSDictionary * jsondata = [NSJSONSerialization
+													 JSONObjectWithData:decryptedData
+													 options:0
+													 error:&error];
+						  NSString* userId = [jsondata objectForKey:@"userId"];
+						  NSString* readtoken = [jsondata objectForKey:@"readtoken"];
+						  NSString* writetoken = [jsondata objectForKey:@"writetoken"];
+						  NSString* secretkey = [jsondata objectForKey:@"secretkey"];
+						  [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+	//执行初始化
+						  [[PolyvSettings sharedInstance] initVideoSettings:secretkey Readtoken:readtoken Writetoken:@writetoken UserId:userId];
+			 
 		 }
-         
-     }];
+		 else
+		 {
+			 NSLog(@"获取token失败");
+		 }
+		 
+	 }];
 ```
 
 Polyv提供的解决方案：
@@ -128,16 +129,16 @@ Polyv提供的解决方案：
 在Polyv后端系统设置拷贝“app sdk加密串”保存到自己网站上，设置访问权限，本例为 http://demo.polyv.net/demo/appkey.php
 
 ```objective-c
-    NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey.php"]];
-    NSArray*config =[PolyvUtil decryptUserConfig:data];
-    if ([config count]!=4) {
-        NSLog(@"加载token失败");
-        
-    }else{
-        [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
-        [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
-    }
-    
+	NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey.php"]];
+	NSArray*config =[PolyvUtil decryptUserConfig:data];
+	if ([config count]!=4) {
+		NSLog(@"加载token失败");
+		
+	}else{
+		[[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+		[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+	}
+	
 ```
 
 
