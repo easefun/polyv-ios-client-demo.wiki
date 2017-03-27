@@ -43,12 +43,18 @@ iOS 9只允许访问https内容，需要特殊配置下。
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {    // Override point for customization after application launch.
  
+// 配置下载目录
+	[PolyvSettings.sharedInstance setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+	// 配置日志等级
+	[PolyvSettings.sharedInstance setLogLevel:PLVLogLevelAll];
+	// 开启 HttpDNS 功能
+	[PolyvSettings.sharedInstance setHttpDNSEnable:YES];
+
     // 配置sdk加密串 NSString *appKey1 = @"你的app sdk加密串";
     NSString *appKey = @"iPGXfu3KLEOeCW4KXzkWGl1UYgrJP7hRxUfsJGldI6DEWJpYfhaXvMA+32YIYqAOocWd051v5XUAU17LoVlgZCSEVNkx11g7CxYadcFPYPozslnQhFjkxzzjOt7lUPsWF/CO2xt5xZemQCBkkSKLGA==";
     NSData *data = [appKey dataUsingEncoding:NSUTF8StringEncoding];
     NSArray *config =[PolyvUtil decryptUserConfig:data];
-    // 设置下载目录
-    [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+
     [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];    
     
     /* // 配置sdk加密串示例(从app服务器获取)
@@ -57,7 +63,7 @@ iOS 9只允许访问https内容，需要特殊配置下。
     if ([config count]!=4) {
         NSLog(@"加载token失败");
     }else{
-        [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+
         [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
     }  */
 
