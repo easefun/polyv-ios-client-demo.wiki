@@ -18,21 +18,6 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
     _downloader = [[PvUrlSessionDownload alloc]initWithVid:_vid level:1];
     //设置下载代理为自身，需要实现四个代理方法
     [_downloader setDownloadDelegate:self];
-   
-    //要配合AppDelegate设置实现后端下载
-    [_downloader setCompleteBlock:^{
-        AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
-        
-        if(appDelegate.backgroundSessionCompletionHandler)
-        {
-            void (^handler)() = appDelegate.backgroundSessionCompletionHandler;
-            
-            appDelegate.backgroundSessionCompletionHandler = nil;
-
-            handler();
-        }
-        
-    }];
     //开始下载流畅码率视频，level的取值分别为流畅 1，高清 2，超清3
     //如果设置的码率不存在，就会下载默认最高清的码率，该码率参数可以通过_downloader.level获得
      [_downloader start];
@@ -58,16 +43,32 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
 }
 ```
 
-要实现后端下载，需要在AppDelegate里面做一些配置
+要实现后台下载，需要在AppDelegate 和 PvUrlSessionDownload对象所在位置做一些配置
+
+__`AppDelegate.m`__
 
 ```objective-c
-//AppDelegate.h里面增加属性
-@property (copy) void (^backgroundSessionCompletionHandler)();
-
-//AppDelegate.m里面添加实现
--(void)application:(UIApplication *)application handleEventsForBackgroundURLSession:(nonnull NSString *)identifier completionHandler:(nonnull void (^)())completionHandler
+-(void)application:(UIApplication *)application handleEventsForBackgroundURLSession:(NSString *)identifier completionHandler:(nonnull void (^)())completionHandler
 {
-    self.backgroundSessionCompletionHandler = completionHandler;
+    // 后台会话完成时，发布通知
+    NSDictionary *userInfo = @{PLVSessionIdKey: identifier,
+                               PLVBackgroundSessionCompletionHandlerKey: completionHandler};
+    
+    [[NSNotificationCenter defaultCenter] postNotificationName:PLVBackgroundSessionUpdateNotification object:self userInfo:userInfo];
 }
 ```
 
+__PvUrlSessionDownload对象所在位置__
+
+```objective-c
+// 监听通知
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleBackgroundSession:) name:PLVBackgroundSessionUpdateNotification object:nil];
+
+// 响应通知
+- (void)handleBackgroundSession:(NSNotification *)notification {
+    // AppDelegate 执行 -application:handleEventsForBackgroundURLSession:completionHandler: 才把 block 属性赋值
+    if ([notification.userInfo[PLVSessionIdKey] isEqualToString:_downloader.sessionId]) {
+        _downloader.completeBlock = notification.userInfo[PLVBackgroundSessionCompletionHandlerKey];
+    }
+}
+```

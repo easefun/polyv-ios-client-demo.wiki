@@ -50,9 +50,9 @@ iOS 9只允许访问 https 内容，需要特殊配置下。
 	[PolyvSettings.sharedInstance setHttpDNSEnable:YES];
 	
 	// 配置sdk加密串
-	// NSString *appKey = @"你的app sdk加密串";
+	// NSString *appKey = @"你的SDK加密串";
 	NSString *appKey = @"iPGXfu3KLEOeCW4KXzkWGl1UYgrJP7hRxUfsJGldI6DEWJpYfhaXvMA+32YIYqAOocWd051v5XUAU17LoVlgZCSEVNkx11g7CxYadcFPYPozslnQhFjkxzzjOt7lUPsWF/CO2xt5xZemQCBkkSKLGA==";
-	// 使用默认加密秘钥和加密向量解密 sdk加密串
+	// 使用默认加密秘钥和加密向量解密 SDK加密串
 	NSArray *config = [PolyvUtil decryptUserConfig:[appKey dataUsingEncoding:NSUTF8StringEncoding]];
 	[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
 	
@@ -78,8 +78,9 @@ iOS 9只允许访问 https 内容，需要特殊配置下。
 }
 ```
 
-> 注意：
-> __`initVideoSettings:Readtoken:Writetoken:UserId:` 方法必须在所有配置完成后，最后调用。即配置下载目录、日志等级和开启 HttpDNS 功能都必须放在该方法调用之前。__
+__注意：__
+- __`initVideoSettings:Readtoken:Writetoken:UserId:` 方法必须在所有配置完成后，最后调用。即配置下载目录、日志等级和开启 HttpDNS 功能都必须放在该方法调用之前。__
+- 若修改了SDK加密串的`加密秘钥`或`加密向量`，则必须调用`+decryptUserConfig:key:iv:`方法进行加密串的解密。
 
 appKey 等变量直接写入代码中，供测试使用。实际使用中，建议从 app 服务器获取加密后的 token，app 解密后再做初始化操作。
 
