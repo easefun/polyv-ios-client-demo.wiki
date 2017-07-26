@@ -14,11 +14,11 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
 
 ```objective-c
     _vid = @"";
-    //初始化下载器
+    //初始化下载器，level的取值分别为流畅 1，高清 2，超清3
     _downloader = [[PvUrlSessionDownload alloc]initWithVid:_vid level:1];
     //设置下载代理为自身，需要实现四个代理方法
     [_downloader setDownloadDelegate:self];
-    //开始下载流畅码率视频，level的取值分别为流畅 1，高清 2，超清3
+    //开始下载视频
      [_downloader start];
 ```
 
