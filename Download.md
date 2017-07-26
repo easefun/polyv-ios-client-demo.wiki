@@ -19,9 +19,10 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
     //设置下载代理为自身，需要实现四个代理方法
     [_downloader setDownloadDelegate:self];
     //开始下载流畅码率视频，level的取值分别为流畅 1，高清 2，超清3
-    //如果设置的码率不存在，就会下载默认最高清的码率，该码率参数可以通过_downloader.level获得
      [_downloader start];
 ```
+
+<!-- //如果设置的码率不存在，就会下载默认最高清的码率，该码率参数可以通过_downloader.level获得 -->
 
 代理方法设置
 
