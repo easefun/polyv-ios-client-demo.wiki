@@ -2,7 +2,9 @@
 
 配置设置支持方向（Device Orientation）：横屏竖屏都需要支持。
 
-![](http://7xrn7f.com1.z0.glb.clouddn.com/16-5-16/255337.jpg)
+![](https://ws2.sinaimg.cn/large/006tKfTcgy1fj2wocdf4jj30e004wwef.jpg)
+
+且 iOS 系统必须允许旋转屏幕。
 
 ## 全局设置方案 - 父控制器统一控制子控制器的旋转方向
 
