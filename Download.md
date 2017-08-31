@@ -28,19 +28,44 @@ _VideoDownloader因不支持后台下载，不再维护，新版的PvUrlSessionD
 
 ```objective-c
 #pragma download delegate
-//下载被停止
-- (void) dataDownloadStop:(PvUrlSessionDownload*)downloader withVid:(NSString *)vid{
-    
+// 下载失败回调
+- (void)dataDownloadFailed:(PvUrlSessionDownload *)downloader withVid:(NSString *)vid reason:(NSString *)reason {
 }
-//下载完成
-- (void) downloadDidFinished:(PvUrlSessionDownload*)downloader withVid: (NSString *) vid{
-  
+
+// 实时获取下载进度百分比回调
+- (void)dataDownloadAtPercent:(PvUrlSessionDownload *)downloader withVid:(NSString *)vid percent: (NSNumber *)aPercent {
 }
-//下载失败
-- (void) dataDownloadFailed:(PvUrlSessionDownload*)downloader withVid: (NSString *) vid reason:(NSString *)reason{
+
+// 实时下载速率回调
+- (void)dataDownloadAtRate:(PvUrlSessionDownload *)downloader withVid:(NSString *)vid rate:(NSNumber *)aRate {
 }
-//下载进度
-- (void) dataDownloadAtPercent:(PvUrlSessionDownload*)downloader withVid:(NSString*)vid percent:(NSNumber *) percent{
+
+// 下载状态回调
+- (void)downloader:(PvUrlSessionDownload *)downloader withVid:(NSString *)vid didChangeDownloadState:(PLVDownloadState)state {
+    switch (state) {
+        case PLVDownloadStatePreparing:{
+            
+        }break;
+        case PLVDownloadStateReady:{
+            NSLog(@"%@ 任务创建", vid);
+        }break;
+        case PLVDownloadStateRunning:{
+            NSLog(@"%@ 任务开始", vid);
+        }break;
+        case PLVDownloadStateStopping:{
+            NSLog(@"%@ 正在停止", vid);
+        }break;
+        case PLVDownloadStateStopped:{
+            NSLog(@"%@ 任务停止", vid);
+        }break;
+        case PLVDownloadStateSuccess:{
+           NSLog(@"%@ 任务完成", vid);
+        }break;
+        case PLVDownloadStateFailed:{
+            
+        }break;
+        default:{}break;
+    }
 }
 ```
 

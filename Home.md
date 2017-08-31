@@ -19,8 +19,8 @@ swift 版本: https://github.com/easefun/polyv-ios-client-swift-demo
 - `SystemConfiguration.framework`
 - `CoreTelephony.framework`
 - `libresolv.tbd`
-- `libz.dylib`
-- `libsqlite3.0.dylib`
+- `libz.tbd`
+- `libsqlite3.0.tbd`
 
 ## iOS 9
 
@@ -39,7 +39,7 @@ iOS 9只允许访问 https 内容，需要特殊配置下。
 
 ## PolyvSettings 初始化
 
-初始化最好写在 AppDelegate 里面，避免执行 initVideoSettings 多次。
+账号信息及 SDK 的配置需保持一次调用，因此建议直接在 AppDelegate 的 `- application:didFinishLaunchingWithOptions:` 方法进行配置。
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
