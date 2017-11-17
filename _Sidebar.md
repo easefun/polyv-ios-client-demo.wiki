@@ -1,6 +1,5 @@
 ## Polyv iOS SDK
 
-- [更新说明](https://github.com/easefun/polyv-ios-sdk/wiki/Update)
 - [快速集成指南](https://github.com/easefun/polyv-ios-sdk/wiki)
 
 ### 关键类使用
