@@ -36,18 +36,11 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	NSData* data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
-	NSString *aeskey = @"1234567812345678";
-	NSString *ivstring = @"1234567812345678";
+	NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
+	NSString *aesKey = @"1234567812345678";
+	NSString *aesIv = @"1234567812345678";
 	
-	NSString *base64String = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-	NSString *newBase64String = [[base64String componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]]     componentsJoinedByString:@""];
-	NSData *decodedData = [[NSData alloc] initWithBase64EncodedString:newBase64String options:0];
-	NSData *bytes = [ivstring dataUsingEncoding:NSUTF8StringEncoding];
-	Byte *iv = (Byte *)[bytes bytes];
-	NSData *endata = [PolyvUtil AES128DecryptedDataWithKey:aeskey iv:iv data:decodedData];
-	NSString *decryptString = [[NSString alloc] initWithData:endata encoding:NSUTF8StringEncoding];
-	NSArray *config = [decryptString componentsSeparatedByString:@","];
+	NSArray *config = [PolyvUtil decryptUserConfig:data key:aesKey iv:aesIv];
 	
 	// 配置用户信息
 	[[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
