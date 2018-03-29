@@ -33,7 +33,7 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 ### Java例子:
 
 ```java
-String plainString = userid + "," + secretkey + "," + readtoken
+            String plainString = userid + "," + secretkey + "," + readtoken
                     + "," + writetoken;
 
             String key = "1234567812345678";
