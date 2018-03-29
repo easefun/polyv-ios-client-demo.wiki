@@ -30,7 +30,38 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 	echo(base64_encode($encrypted));
 ?>
 ```
+Java例子:
 
+```java
+String plainString = userid + "," + secretkey + "," + readtoken
+                    + "," + writetoken;
+
+            String key = "1234567812345678";
+            String iv = "1234567812345678";
+
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+            int blockSize = cipher.getBlockSize();
+
+            byte[] dataBytes = plainString.getBytes();
+            int plaintextLength = dataBytes.length;
+            if (plaintextLength % blockSize != 0) {
+                plaintextLength = plaintextLength + (blockSize - (plaintextLength % blockSize));
+            }
+
+            byte[] plaintext = new byte[plaintextLength];
+            System.arraycopy(dataBytes, 0, plaintext, 0, dataBytes.length);
+
+            SecretKeySpec keyspec = new SecretKeySpec(key.getBytes(), "AES");
+            IvParameterSpec ivspec = new IvParameterSpec(iv.getBytes());
+
+            cipher.init(Cipher.ENCRYPT_MODE, keyspec, ivspec);
+            byte[] encrypted = cipher.doFinal(plaintext);
+            String baseString = Base64.encode(encrypted);
+            System.out.println(baseString);
+
+
+
+```
 ### APP 端解密并配置：
 
 ```objective-c
