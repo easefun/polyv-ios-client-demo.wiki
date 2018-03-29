@@ -30,7 +30,7 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 	echo(base64_encode($encrypted));
 ?>
 ```
-Java例子:
+### Java例子:
 
 ```java
 String plainString = userid + "," + secretkey + "," + readtoken
