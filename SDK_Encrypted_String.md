@@ -79,6 +79,39 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 	return YES;
 }
 ```
+### Android 端解密和配置
+```java
+new LoadConfigTask().execute();
+PolyvSDKClient client = PolyvSDKClient.getInstance();
+//初始化SDK设置
+client.initSetting(getApplicationContext());
+
+private class LoadConfigTask extends AsyncTask<String, String, String> {
+
+	@Override
+	protected String doInBackground(String... params) {
+		String config = PolyvSDKUtil.getUrl2String("http://demo.polyv.net/demo/appkey2.php");
+		if (TextUtils.isEmpty(config)) {
+			try {
+				throw new Exception("没有取到数据");
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		return config;
+	}
+
+	@Override
+	protected void onPostExecute(String config) {
+		PolyvSDKClient client = PolyvSDKClient.getInstance();
+		String iv = "1234567812345678";
+		String aeskey = "1234567812345678";
+		client.setConfig(config, aeskey, iv);
+	}
+}
+
+```
 
 ### 保证服务端接口稳定
 
@@ -91,5 +124,4 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
  - 另外一个方案做多一个备点地址，例如：
 https://demo.polyv.net/demo/appkey2.php 请求和重试都失败，程序需要去请求
 https://demo-backup.polyv.net/demo/appkey2.php
-
 
