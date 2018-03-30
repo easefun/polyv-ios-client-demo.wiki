@@ -62,7 +62,7 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 
 
 ```
-### APP 端解密并配置：
+### iOS 端解密和配置：
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
