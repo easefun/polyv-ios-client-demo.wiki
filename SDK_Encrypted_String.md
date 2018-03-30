@@ -1,4 +1,4 @@
-## 如何传递secretkey等到app 和 SDK 加密串的设计
+## 如何传递secretkey 和 SDK加密串的设计
 
 polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`几个配置信息才能解密播放视频。
 
