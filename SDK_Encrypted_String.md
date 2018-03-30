@@ -8,11 +8,11 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 
 ## 正式使用解决方案
 
-用户基于安全，应在自己的服务器设计自己的加密方式，并对应的在 APP 做相应的解密操作。如下例子：
+用户基于安全，应在自己的服务器设计自己的加密方式，并对应的在 APP 做相应的解密操作。并保证接口https协议。如下例子：
 
 ### 服务器端 PHP 加密例子：
 
-[http://demo.polyv.net/demo/appkey2.php](http://demo.polyv.net/demo/appkey2.php)
+[https://demo.polyv.net/demo/appkey2.php](https://demo.polyv.net/demo/appkey2.php)
 
 ```php
 <?php
@@ -89,7 +89,7 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 - 一个建议是（加密串和一些不会经常改动的配置）利用CDN加速和缓存，保证高可用性。
 
  - 另外一个方案做多一个备点地址，例如：
-http://demo.polyv.net/demo/appkey2.php 请求和重试都失败，程序需要去请求
-http://demo-backup.polyv.net/demo/appkey2.php
+https://demo.polyv.net/demo/appkey2.php 请求和重试都失败，程序需要去请求
+https://demo-backup.polyv.net/demo/appkey2.php
 
 
