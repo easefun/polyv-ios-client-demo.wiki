@@ -82,33 +82,33 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 ### Android 端解密和配置
 ```java
 public class PolyvApplication extends Application {
-        @Override
-	public void onCreate() {
-             new LoadConfigTask().execute();
-        }
+    @Override
+    public void onCreate() {
+        new LoadConfigTask().execute();
+    }
 
-        private class LoadConfigTask extends AsyncTask<String, String, String> {
+    private class LoadConfigTask extends AsyncTask<String, String, String> {
 
-	    @Override
-	    protected String doInBackground(String... params) {
-		String config = PolyvSDKUtil.getUrl2String("http://demo.polyv.net/demo/appkey2.php");
-		if (TextUtils.isEmpty(config)) {
-		    try {
-			throw new Exception("没有取到数据");
-		    } catch (Exception e) {
-			e.printStackTrace();
-		    }
+	@Override
+	protected String doInBackground(String... params) {
+	    String config = PolyvSDKUtil.getUrl2String("http://demo.polyv.net/demo/appkey2.php");
+	    if (TextUtils.isEmpty(config)) {
+		try {
+		    throw new Exception("没有取到数据");
+		} catch (Exception e) {
+		    e.printStackTrace();
 		}
+	    }
 
-		return config;
+	    return config;
 	}
 
 	@Override
 	protected void onPostExecute(String config) {
-		PolyvSDKClient client = PolyvSDKClient.getInstance();
-		String iv = "1234567812345678";
-		String aeskey = "1234567812345678";
-		client.setConfig(config, aeskey, iv);
+	    PolyvSDKClient client = PolyvSDKClient.getInstance();
+	    String iv = "1234567812345678";
+	    String aeskey = "1234567812345678";
+	    client.setConfig(config, aeskey, iv);
 	}
     }
 }
