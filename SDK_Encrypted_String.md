@@ -85,9 +85,6 @@ public class PolyvApplication extends Application {
         @Override
 	public void onCreate() {
              new LoadConfigTask().execute();
-             PolyvSDKClient client = PolyvSDKClient.getInstance();
-             //初始化SDK设置
-             client.initSetting(getApplicationContext());
         }
 
         private class LoadConfigTask extends AsyncTask<String, String, String> {
