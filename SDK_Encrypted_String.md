@@ -16,67 +16,66 @@ polyv SDK 需要用户提供 `userid`、`readtoken`、`writetoken`、`secretkey`
 
 ```php
 <?php
-	$privateKey = "1234567812345678";//用来加密传输内容的key，需要跟app里面解密的aeskey一致
-	$iv     = "1234567812345678";
+    $privateKey = "1234567812345678";//用来加密传输内容的key，需要跟app里面解密的aeskey一致
+    $iv = "1234567812345678";
 
-	$userid = "你的userid";
-	$secretkey = "你的secretkey";
-	$readtoken = "你的readtoken";
-	$writetoken = "你的writetoken";
-	$plainstring = $userid.",".$secretkey.",".$readtoken.",".$writetoken;
+    $userid = "你的userid";
+    $secretkey = "你的secretkey";
+    $readtoken = "你的readtoken";
+    $writetoken = "你的writetoken";
+    $plainstring = $userid.",".$secretkey.",".$readtoken.",".$writetoken;
 
-	$encrypted = mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $privateKey, $plainstring, MCRYPT_MODE_CBC, $iv);
+    $str_padded = $plainstring;
+    if (strlen($str_padded) % 16) {
+        $str_padded = str_pad($str_padded, strlen($str_padded) + 16 - strlen($str_padded) % 16, "\0");
+    }
 
-	echo(base64_encode($encrypted));
+    $encrypted = openssl_encrypt($str_padded, 'aes-128-cbc', $privateKey, OPENSSL_RAW_DATA, $iv);
+    echo(base64_encode($encrypted));
 ?>
 ```
 ### Java例子:
 
 ```java
-            String plainString = userid + "," + secretkey + "," + readtoken
-                    + "," + writetoken;
+    String plainString = userid + "," + secretkey + "," + readtoken + "," + writetoken;
+    String key = "1234567812345678";
+    String iv = "1234567812345678";
 
-            String key = "1234567812345678";
-            String iv = "1234567812345678";
+    Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+    int blockSize = cipher.getBlockSize();
 
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            int blockSize = cipher.getBlockSize();
+    byte[] dataBytes = plainString.getBytes();
+    int plaintextLength = dataBytes.length;
+    if (plaintextLength % blockSize != 0) {
+        plaintextLength = plaintextLength + (blockSize - (plaintextLength % blockSize));
+    }
 
-            byte[] dataBytes = plainString.getBytes();
-            int plaintextLength = dataBytes.length;
-            if (plaintextLength % blockSize != 0) {
-                plaintextLength = plaintextLength + (blockSize - (plaintextLength % blockSize));
-            }
+    byte[] plaintext = new byte[plaintextLength];
+    System.arraycopy(dataBytes, 0, plaintext, 0, dataBytes.length);
 
-            byte[] plaintext = new byte[plaintextLength];
-            System.arraycopy(dataBytes, 0, plaintext, 0, dataBytes.length);
+    SecretKeySpec keyspec = new SecretKeySpec(key.getBytes(), "AES");
+    IvParameterSpec ivspec = new IvParameterSpec(iv.getBytes());
 
-            SecretKeySpec keyspec = new SecretKeySpec(key.getBytes(), "AES");
-            IvParameterSpec ivspec = new IvParameterSpec(iv.getBytes());
-
-            cipher.init(Cipher.ENCRYPT_MODE, keyspec, ivspec);
-            byte[] encrypted = cipher.doFinal(plaintext);
-            String baseString = Base64.encode(encrypted);
-            System.out.println(baseString);
-
-
-
+    cipher.init(Cipher.ENCRYPT_MODE, keyspec, ivspec);
+    byte[] encrypted = cipher.doFinal(plaintext);
+    String baseString = Base64.encode(encrypted);
+    System.out.println(baseString);
 ```
 ### iOS 端解密和配置：
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
-	NSString *aesKey = @"1234567812345678";
-	NSString *aesIv = @"1234567812345678";
+    NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:@"http://demo.polyv.net/demo/appkey2.php"]];
+    NSString *aesKey = @"1234567812345678";
+    NSString *aesIv = @"1234567812345678";
 	
-	NSArray *config = [PolyvUtil decryptUserConfig:data key:aesKey iv:aesIv];
+    NSArray *config = [PolyvUtil decryptUserConfig:data key:aesKey iv:aesIv];
 	
-	// 配置用户信息
-	[[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
-	[[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
-	return YES;
+    // 配置用户信息
+    [[PolyvSettings sharedInstance] setDownloadDir:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents/plvideo/a"]];
+    [[PolyvSettings sharedInstance] initVideoSettings:[config objectAtIndex:1] Readtoken:[config objectAtIndex:2] Writetoken:[config objectAtIndex:3] UserId:[config objectAtIndex:0]];
+    return YES;
 }
 ```
 ### Android 端解密和配置
